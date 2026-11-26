@@ -1,0 +1,14 @@
+{
+  "source_path": "/cpfs/user/yaoyifei/codespace/academic-project-astro-template",
+  "common": "/cpfs/user/yaoyifei/codespace/academic-project-astro-template/.git",
+  "bundle_sha256": "13c362c5fe7f6050f59d84b6f2df18fb44da53c99c9ef5c342eb517c1f3b0fc5",
+  "bundle_bytes": 17144258,
+  "parts": [
+    {
+      "name": "repository.bundle.part0000",
+      "bytes": 17144258,
+      "sha256": "13c362c5fe7f6050f59d84b6f2df18fb44da53c99c9ef5c342eb517c1f3b0fc5"
+    }
+  ],
+  "note": "Includes all refs and reflog-reachable history. Git LFS payloads and worktree modifications are separate."
+}
