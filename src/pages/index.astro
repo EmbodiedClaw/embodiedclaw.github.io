@@ -1,0 +1,181 @@
+---
+import { Font } from "astro:assets";
+
+import Links from "../components/Links.astro";
+import Authors from "../components/Authors.astro";
+import Notes from "../components/Notes.astro";
+import type { Author, Note, Link } from "../types/types";
+
+import Table from "../components/Table.astro";
+import { Image } from "astro:assets";
+import topLogo from "../assets/eclaw-logo.jpg";
+import heroBg from "../assets/test_scene.png";
+
+
+import "../styles/global.css";
+import "katex/dist/katex-swap.css";
+
+import { Content, frontmatter } from "../paper.mdx";
+
+interface Frontmatter {
+  title: string;
+  authors: Author[];
+  conference?: string;
+  notes?: Note[];
+  links?: Link[];
+  description?: string;
+  favicon: string;
+  thumbnail?: string;
+  theme?: "device" | "light" | "dark";
+}
+
+const {
+  title,
+  authors,
+  conference,
+  notes,
+  links,
+  description,
+  favicon,
+  thumbnail,
+  theme = "device",
+} = frontmatter as Frontmatter;
+
+const baseUrl = import.meta.env.BASE_URL;
+const prefix = baseUrl.endsWith("/") ? baseUrl : baseUrl + "/";
+---
+
+<!doctype html>
+<html class="bg-white dark:bg-slate-900" lang="en" data-theme={theme}>
+  <head>
+    <meta charset="UTF-8" />
+    {description && <meta name="description" content={description} />}
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+
+    <link rel="icon" type="image/svg+xml" href={prefix + favicon} />
+
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:type" content="website" />
+    {thumbnail && <meta property="og:image" content={prefix + thumbnail} />}
+
+    <Font
+      cssVariable="--font-noto-sans"
+      preload={[{ subset: "latin", style: "normal" }]}
+    />
+
+    
+    <title>{title}</title>
+    <style is:global>
+      :root {
+        --c-primary: var(--color-cyan-500);
+        --c-primary-light: var(--color-cyan-400);
+        --c-secondary: var(--color-blue-500);
+        --c-bg-grad: var(--color-indigo-50);
+        --c-badge-bg: rgba(6, 182, 212, 0.15);
+        --c-badge-text: var(--color-cyan-300);
+        --c-border: var(--color-indigo-100);
+      }
+      .dark {
+        --c-primary: var(--color-cyan-400);
+        --c-primary-light: var(--color-cyan-300);
+        --c-secondary: var(--color-blue-400);
+        --c-bg-grad: rgba(49, 46, 129, 0.2);
+        --c-badge-bg: rgba(49, 46, 129, 0.3);
+        --c-badge-text: var(--color-indigo-300);
+        --c-border: rgba(55, 48, 163, 0.5);
+      }
+      html[data-hue="emerald"] {
+        --c-primary: var(--color-emerald-500);
+        --c-primary-light: var(--color-emerald-500);
+        --c-secondary: var(--color-teal-500);
+        --c-bg-grad: var(--color-emerald-50);
+        --c-badge-bg: rgba(16, 185, 129, 0.15);
+        --c-badge-text: var(--color-emerald-300);
+        --c-border: var(--color-emerald-200);
+      }
+      html[data-hue="emerald"] .dark {
+        --c-primary: var(--color-emerald-400);
+        --c-primary-light: var(--color-emerald-300);
+        --c-secondary: var(--color-teal-400);
+        --c-bg-grad: rgba(6, 78, 59, 0.2);
+        --c-badge-bg: rgba(6, 78, 59, 0.3);
+        --c-badge-text: var(--color-emerald-300);
+        --c-border: rgba(6, 95, 70, 0.5);
+      }
+      html[data-hue="rose"] {
+        --c-primary: var(--color-fuchsia-500);
+        --c-primary-light: var(--color-fuchsia-400);
+        --c-secondary: var(--color-orange-500);
+        --c-bg-grad: var(--color-rose-50);
+        --c-badge-bg: rgba(217, 70, 239, 0.15);
+        --c-badge-text: var(--color-fuchsia-300);
+        --c-border: var(--color-rose-200);
+      }
+      html[data-hue="rose"] .dark {
+        --c-primary: var(--color-rose-400);
+        --c-primary-light: var(--color-rose-300);
+        --c-secondary: var(--color-orange-400);
+        --c-bg-grad: rgba(136, 19, 55, 0.2);
+        --c-badge-bg: rgba(136, 19, 55, 0.3);
+        --c-badge-text: var(--color-rose-300);
+        --c-border: rgba(159, 18, 57, 0.5);
+      }
+    </style>
+
+  </head>
+  <body
+    class="relative min-h-screen bg-white text-slate-800 font-sans selection:bg-[var(--c-badge-bg)] selection:text-[var(--c-primary)] dark:bg-slate-900 dark:text-slate-200 prose prose-lg prose-slate dark:prose-invert prose-a:text-[var(--c-primary)] prose-a:text-[var(--c-primary)] prose-a:no-underline prose-a:hover:underline prose-a:font-normal prose-code:bg-slate-100 prose-code:dark:bg-slate-800 prose-code:text-slate-800 prose-code:dark:text-slate-200 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded-md prose-code:font-medium prose-code:before:content-none prose-code:after:content-none max-w-none pb-12 font-(family-name:--font-noto-sans)"
+  >
+    <!-- Theme Switcher -->
+    <div class="fixed top-4 right-4 z-50 bg-white/90 dark:bg-slate-800/90 backdrop-blur px-3 py-2 rounded-full shadow-lg border border-slate-200 dark:border-slate-700 flex gap-2 items-center">
+      <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 mr-1">Theme</span>
+      <button class="w-4 h-4 rounded-full bg-indigo-600 hover:scale-110 transition-transform cursor-pointer" onclick="document.documentElement.setAttribute('data-hue', 'indigo')" title="Indigo"></button>
+      <button class="w-4 h-4 rounded-full bg-emerald-600 hover:scale-110 transition-transform cursor-pointer" onclick="document.documentElement.setAttribute('data-hue', 'emerald')" title="Emerald"></button>
+      <button class="w-4 h-4 rounded-full bg-rose-600 hover:scale-110 transition-transform cursor-pointer" onclick="document.documentElement.setAttribute('data-hue', 'rose')" title="Rose"></button>
+    </div>
+
+    <!-- Hero Section -->
+    <div class="relative w-full min-h-[60vh] flex flex-col justify-center items-center py-24 mb-12">
+      <!-- Full-bleed background image with dark overlay -->
+      <div class="absolute inset-0 z-0 overflow-hidden">
+        <Image src={topLogo} alt="Background Scene" class="w-full h-full object-cover object-center" />
+        <div class="absolute inset-0 bg-slate-900/80 mix-blend-multiply"></div>
+        <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white dark:from-slate-900 to-transparent"></div>
+      </div>
+
+      <!-- Hero Content -->
+      <header class="relative z-10 w-full max-w-[64rem] mx-auto px-4 sm:px-6 lg:px-8 text-center text-white select-none">
+        
+        <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-8 leading-tight text-white !mt-0 drop-shadow-lg">
+          {title.split(': ')[0]}: <br class="hidden sm:block" />
+          <span class="text-slate-200 font-medium">
+            {title.split(': ')[1]}
+          </span>
+        </h1>
+
+        <div class="flex flex-col items-center gap-6 mt-8" data-theme="dark">
+          <div class="text-lg md:text-xl text-slate-100 drop-shadow-md prose-a:text-white hover:prose-a:text-indigo-200">
+            <Authors authors={authors} />
+          </div>
+          {notes && <Notes notes={notes} />}
+          <div class="mt-4 flex gap-4 drop-shadow-lg">
+            {links && <Links links={links} />}
+          </div>
+        </div>
+      </header>
+    </div>
+    <main>
+      <Content components={{ table: Table }} />
+    </main>
+    <footer class="mx-auto max-w-[50rem] px-6 text-center">
+      <p class="prose-sm text-center">
+        Built with <a
+          href="https://research-template.roman.technology"
+          rel="nofollow">Roman Hauksson-Neill's project page template</a
+        >
+      </p>
+    </footer>
+  </body>
+</html>

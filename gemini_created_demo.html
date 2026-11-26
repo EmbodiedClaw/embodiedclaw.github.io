@@ -1,0 +1,615 @@
+import React, { useState } from 'react';
+import { FileText, Github, Play, Image as ImageIcon, Copy, Check, ChevronRight, Map, Crosshair, Eye } from 'lucide-react';
+
+// --- Reusable UI Components ---
+
+const Section = ({ title, children, wide = false, className = "" }) => (
+  <section className={`py-12 ${className}`}>
+    <div className={`mx-auto px-4 sm:px-6 lg:px-8 ${wide ? 'max-w-6xl' : 'max-w-4xl'}`}>
+      {title && <h2 className="text-3xl font-bold tracking-tight text-slate-900 mb-8">{title}</h2>}
+      {children}
+    </div>
+  </section>
+);
+
+const SciFiOverview = () => (
+  <div className="relative bg-white border border-slate-200 my-8 shadow-sm group">
+    {/* Subtle Lab Grid Background */}
+    <div className="absolute inset-0 bg-[linear-gradient(to_right,#f8fafc_1px,transparent_1px),linear-gradient(to_bottom,#f8fafc_1px,transparent_1px)] bg-[size:24px_24px]"></div>
+
+    {/* Precision Corner Marks */}
+    <div className="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-slate-300"></div>
+    <div className="absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2 border-slate-300"></div>
+    <div className="absolute bottom-0 left-0 w-3 h-3 border-b-2 border-l-2 border-slate-300"></div>
+    <div className="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-slate-300"></div>
+
+    <div className="relative p-8 md:p-12">
+      {/* Header */}
+      <div className="flex items-center justify-between mb-8 border-b border-slate-100 pb-4">
+        <div className="flex items-center gap-3">
+          <div className="w-2 h-2 bg-indigo-600 animate-pulse"></div>
+          <h2 className="text-xl md:text-2xl font-bold text-slate-900 tracking-widest uppercase">
+            System.Overview
+          </h2>
+        </div>
+        <div className="text-xs font-mono text-slate-400 uppercase tracking-wider hidden sm:block">
+          ID: EMB-CLAW-01
+        </div>
+      </div>
+
+      {/* Intro Text */}
+      <p className="text-slate-600 leading-relaxed mb-12 text-lg">
+        <strong className="text-indigo-600 font-semibold">EmbodiedClaw</strong> is an open-source framework for building autonomous embodied agents that <span className="text-slate-900 font-medium">actively explore, communicate with users</span>, and <span className="text-slate-900 font-medium">deploy to real robots</span> — all without privileged simulator information. Existing environments rely on oracle APIs and assume perfect instructions; EmbodiedClaw replaces both with a privilege-free, closed-loop paradigm enabling direct sim-to-real transfer.
+      </p>
+
+      {/* 3 Highlight Cards (Precision Style) */}
+      <div className="grid md:grid-cols-3 gap-6 mb-12">
+        {[
+          { title: "PRIVILEGE-FREE", desc: "No oracle APIs — pure RGB-based exploration tools for real robots" },
+          { title: "MCP-NATIVE", desc: "Unified interface via Model Context Protocol for Sim & Real API" },
+          { title: "56.9% SUL", desc: "8B model outperforms commercial VLMs on interactive tasks" }
+        ].map((item, idx) => (
+          <div key={idx} className="relative p-6 bg-slate-50/80 backdrop-blur-sm border border-slate-200 hover:bg-white hover:border-indigo-300 transition-colors duration-300">
+             {/* Hairline accents for that "tech" feel */}
+             <div className="absolute top-0 left-0 w-4 h-[2px] bg-indigo-600"></div>
+             <div className="absolute top-0 left-0 w-[2px] h-4 bg-indigo-600"></div>
+
+             <h3 className="text-sm font-bold text-slate-900 mb-3 tracking-widest uppercase">
+               {item.title}
+             </h3>
+             <p className="text-xs text-slate-500 font-mono leading-relaxed uppercase tracking-wider">
+               {item.desc}
+             </p>
+          </div>
+        ))}
+      </div>
+
+      {/* Contributions Block */}
+      <div className="relative border-l border-slate-200 pl-6 md:pl-8 py-2 ml-2">
+        {/* Timeline nodes */}
+        <div className="absolute top-0 -left-[4px] w-2 h-2 bg-white border border-slate-400 rounded-full"></div>
+        <div className="absolute bottom-0 -left-[4px] w-2 h-2 bg-white border border-slate-400 rounded-full"></div>
+
+        <h4 className="text-xs font-mono text-indigo-600 uppercase tracking-widest mb-6 flex items-center gap-2">
+          <Crosshair className="w-4 h-4" />
+          Core_Contributions
+        </h4>
+        <ul className="space-y-6">
+          {[
+            { title: "Privilege-Free Primitive Actions", desc: "a suite of embodied agent actions requiring no simulator privilege, supporting active exploration and physical interaction." },
+            { title: "MCP-Based Agent Interface", desc: "built on InternUtopia, an MCP server connected to Nanobot that lets users command simulated and real-world robots through a chat client." },
+            { title: "Autonomous Data Pipeline & Benchmark", desc: "end-to-end data collection, a dual-stage training procedure (SFT + RL), and EmbodiedClaw-Bench (241 tasks) for evaluation." }
+          ].map((item, idx) => (
+            <li key={idx} className="flex gap-4 items-start group">
+              <div className="flex-shrink-0 mt-0.5 text-xs font-mono text-slate-500 bg-slate-100 group-hover:bg-indigo-50 group-hover:text-indigo-600 transition-colors px-1.5 py-0.5 border border-slate-200">
+                [{String(idx + 1).padStart(2, '0')}]
+              </div>
+              <p className="text-slate-600 text-sm md:text-base leading-relaxed">
+                <strong className="text-slate-900 font-medium">{item.title}</strong> — {item.desc}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+);
+
+const HighlightedCard = ({ children }) => (
+  <div className="bg-gradient-to-br from-indigo-50 to-blue-50 border border-indigo-100 rounded-2xl p-8 shadow-sm">
+    {children}
+  </div>
+);
+
+const PlaceholderVideo = ({ title, caption }) => (
+  <div className="flex flex-col gap-3 my-8">
+    <div className="relative w-full aspect-video bg-slate-900 rounded-xl overflow-hidden shadow-lg group flex items-center justify-center cursor-pointer border border-slate-200">
+      <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-50"></div>
+      <div className="relative z-10 w-16 h-16 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center group-hover:scale-110 group-hover:bg-white/30 transition-all duration-300">
+        <Play className="w-6 h-6 text-white ml-1" fill="currentColor" />
+      </div>
+      <div className="absolute bottom-4 left-4 text-white font-medium text-sm drop-shadow-md flex items-center gap-2">
+        <div className="w-2 h-2 rounded-full bg-red-500 animate-pulse"></div>
+        {title} (Video Placeholder)
+      </div>
+    </div>
+    {caption && <p className="text-sm text-slate-500 text-center px-4 leading-relaxed">{caption}</p>}
+  </div>
+);
+
+const PlaceholderImage = ({ title, caption, aspectRatio = "aspect-[16/9]" }) => (
+  <div className="flex flex-col gap-3 my-6">
+    <div className={`w-full ${aspectRatio} bg-slate-100 rounded-xl border border-slate-200 border-dashed flex flex-col items-center justify-center text-slate-400 p-6 text-center`}>
+      <ImageIcon className="w-10 h-10 mb-3 opacity-50" />
+      <span className="font-medium text-slate-600">{title}</span>
+      <span className="text-xs mt-1">Replace with actual image</span>
+    </div>
+    {caption && <p className="text-sm text-slate-500 text-center px-4 leading-relaxed">{caption}</p>}
+  </div>
+);
+
+const Tabs = ({ tabs }) => {
+  const [activeTab, setActiveTab] = useState(0);
+
+  return (
+    <div className="border border-slate-200 rounded-xl overflow-hidden bg-white shadow-sm">
+      <div className="flex flex-wrap border-b border-slate-200 bg-slate-50/50">
+        {tabs.map((tab, idx) => (
+          <button
+            key={idx}
+            onClick={() => setActiveTab(idx)}
+            className={`px-5 py-3 text-sm font-medium transition-colors relative ${
+              activeTab === idx 
+                ? 'text-indigo-600 bg-white' 
+                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+            }`}
+          >
+            {tab.label}
+            {activeTab === idx && (
+              <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-indigo-600"></div>
+            )}
+          </button>
+        ))}
+      </div>
+      <div className="p-6">
+        {tabs[activeTab].content}
+      </div>
+    </div>
+  );
+};
+
+const CodeBlock = ({ code }) => {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = () => {
+    navigator.clipboard.writeText(code);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  return (
+    <div className="relative group rounded-xl overflow-hidden bg-[#0d1117] border border-slate-800 my-6">
+      <div className="flex items-center justify-between px-4 py-2 bg-[#161b22] border-b border-slate-800">
+        <span className="text-xs font-mono text-slate-400">bibtex</span>
+        <button 
+          onClick={handleCopy}
+          className="p-1.5 rounded-md text-slate-400 hover:text-white hover:bg-slate-700 transition-colors flex items-center gap-1.5"
+        >
+          {copied ? <Check className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4" />}
+          <span className="text-xs">{copied ? 'Copied!' : 'Copy'}</span>
+        </button>
+      </div>
+      <pre className="p-4 overflow-x-auto text-sm text-slate-300 font-mono leading-relaxed">
+        <code>{code}</code>
+      </pre>
+    </div>
+  );
+};
+
+// --- Main Application ---
+
+export default function App() {
+  return (
+    <div className="min-h-screen bg-white text-slate-800 font-sans selection:bg-indigo-100 selection:text-indigo-900">
+      
+      {/* Background decoration */}
+      <div className="absolute top-0 left-0 w-full h-[500px] bg-gradient-to-b from-indigo-50/80 to-transparent pointer-events-none -z-10"></div>
+      
+      {/* Top Banner */}
+      <div className="bg-indigo-600 text-white text-center py-2 text-sm font-medium">
+        ECCV 2026 Submission
+      </div>
+
+      {/* Hero Section */}
+      <header className="pt-20 pb-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-600 text-sm font-semibold mb-6 border border-indigo-100 shadow-sm">
+          <span className="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
+          Anonymous Submission
+        </div>
+        
+        <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 mb-6 leading-tight">
+          EmbodiedClaw: <br className="hidden sm:block" />
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-blue-500">
+            Bridging Agents to Interactive Physical Environments
+          </span>
+        </h1>
+        
+        <p className="mt-6 text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed">
+          An autonomous embodied agent framework featuring privilege-free exploration, communicative interaction, and zero-shot sim-to-real deployment on dual-arm mobile robots.
+        </p>
+        
+        <div className="mt-10 flex flex-wrap justify-center gap-4">
+          <a href="#" className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-slate-900 text-white font-medium hover:bg-slate-800 transition-all shadow-md hover:shadow-lg">
+            <FileText className="w-5 h-5" />
+            Paper
+          </a>
+          <a href="#" className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-white text-slate-700 font-medium border border-slate-200 hover:bg-slate-50 hover:border-slate-300 transition-all shadow-sm">
+            <Github className="w-5 h-5" />
+            Code (Coming Soon)
+          </a>
+        </div>
+      </header>
+
+      {/* Sci-Fi Overview / Abstract */}
+      <Section className="pt-4">
+        <SciFiOverview />
+      </Section>
+
+      {/* Demos */}
+      <Section wide className="bg-slate-50/50 border-y border-slate-100">
+        <div className="grid md:grid-cols-2 gap-8">
+          <div>
+            <h3 className="text-2xl font-bold text-slate-900 mb-2">Simulator Demo</h3>
+            <PlaceholderVideo 
+              title="simulator_demo.mp4" 
+              caption="The EmbodiedClaw agent autonomously explores high-fidelity indoor environments, detects objects from ego-centric RGB observations, and executes long-horizon manipulation tasks — all without any simulator-privileged information."
+            />
+          </div>
+          <div>
+            <h3 className="text-2xl font-bold text-slate-900 mb-2">Real-World Deployment</h3>
+            <PlaceholderVideo 
+              title="realworld_demo.mp4" 
+              caption="Zero-shot sim-to-real deployment of the EmbodiedClaw agent on an Ark LIFT2 dual-arm mobile manipulator, executing long-horizon tasks via predictive planning and dynamic intent alignment."
+            />
+          </div>
+        </div>
+      </Section>
+
+      {/* Motivation & Environment */}
+      <Section title="Motivation">
+        <p className="text-lg text-slate-700 mb-6">
+          Existing embodied agent environments suffer from two critical limitations:
+        </p>
+        <div className="space-y-6">
+          <div className="flex gap-4">
+            <div className="flex-shrink-0 w-8 h-8 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold">1</div>
+            <div>
+              <h4 className="text-lg font-semibold text-slate-900 mb-1">Oversimplified exploration via oracle APIs.</h4>
+              <p className="text-slate-600 leading-relaxed">Many environments equip agents with unrealistic tools that access privileged environmental data (e.g., global object lists or teleporting "find" functions). These do not exist in the physical world, rendering agents trained in such settings ineffective during sim-to-real deployment.</p>
+            </div>
+          </div>
+          <div className="flex gap-4">
+            <div className="flex-shrink-0 w-8 h-8 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold">2</div>
+            <div>
+              <h4 className="text-lg font-semibold text-slate-900 mb-1">Perfect instructions without dynamic interaction.</h4>
+              <p className="text-slate-600 leading-relaxed">Current benchmarks generally assume open-loop tasks where the user has complete knowledge of the environment. In practice, users often possess incomplete information — requiring active interaction to clarify ambiguous goals.</p>
+            </div>
+          </div>
+        </div>
+        <p className="mt-8 text-lg text-slate-700 font-medium">
+          <strong>EmbodiedClaw</strong> addresses both issues with a privilege-free, closed-loop framework that enables direct sim-to-real transfer.
+        </p>
+      </Section>
+
+      <Section title="Environment Design" wide>
+        <PlaceholderImage 
+          title="env_design.jpg" 
+          aspectRatio="aspect-[21/9]"
+          caption={
+            <span className="text-base block mt-2">
+              <strong>Overview of the EmbodiedClaw environment.</strong> Left: privilege-free exploration and visual grounding loop with multi-level active exploration toolchain. Right: dynamic intent alignment via simulated user for collaborative tasks.
+            </span>
+          }
+        />
+        
+        <div className="max-w-4xl mx-auto mt-12">
+          <p className="text-slate-700 leading-relaxed mb-8">
+            Built upon the <strong>GRUtopia</strong> platform with high-fidelity rendering and rigid-body physics, the EmbodiedClaw environment introduces two key innovations:
+          </p>
+
+          <h3 className="text-xl font-bold text-slate-900 mb-4">1. Privilege-Free Exploration Toolchain</h3>
+          <p className="text-slate-700 mb-6">A multi-level active exploration toolchain entirely realizable in the physical world:</p>
+          
+          <div className="overflow-x-auto rounded-xl border border-slate-200 mb-8 shadow-sm">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="bg-slate-50 border-b border-slate-200 text-slate-900">
+                  <th className="p-4 font-semibold w-1/4">Tool</th>
+                  <th className="p-4 font-semibold w-1/4">Function</th>
+                  <th className="p-4 font-semibold w-1/2">Description</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 bg-white text-slate-700">
+                <tr>
+                  <td className="p-4"><code className="text-indigo-600 bg-indigo-50 px-1.5 py-0.5 rounded text-sm font-mono">nav_to</code></td>
+                  <td className="p-4 font-medium">Inter-Receptacle Navigation</td>
+                  <td className="p-4">Moves agent between different furniture/receptacle nodes</td>
+                </tr>
+                <tr>
+                  <td className="p-4"><code className="text-indigo-600 bg-indigo-50 px-1.5 py-0.5 rounded text-sm font-mono">walk_around</code></td>
+                  <td className="p-4 font-medium">Intra-Receptacle Scanning</td>
+                  <td className="p-4">Broad-spectrum scanner using open-vocabulary 2D perception from multiple viewpoints</td>
+                </tr>
+                <tr>
+                  <td className="p-4"><code className="text-indigo-600 bg-indigo-50 px-1.5 py-0.5 rounded text-sm font-mono">detect</code></td>
+                  <td className="p-4 font-medium">Object Detection</td>
+                  <td className="p-4">Isolates objects of user-defined categories in the ego-centric view</td>
+                </tr>
+                <tr>
+                  <td className="p-4"><code className="text-indigo-600 bg-indigo-50 px-1.5 py-0.5 rounded text-sm font-mono">gaze_at</code></td>
+                  <td className="p-4 font-medium">Target Approach</td>
+                  <td className="p-4">Advances agent toward a selected target, centering it in the field of view</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p className="text-slate-700 leading-relaxed mb-10">
+            Detected objects are dynamically back-projected from 2D segmentation masks into 3D space and highlighted within RGB observation via the <strong>Set-of-Mark</strong> technique, enabling the agent to distinguish objects of the same category and parameterize downstream manipulation skills by referencing assigned visual IDs.
+          </p>
+
+          <h3 className="text-xl font-bold text-slate-900 mb-4">2. Simulated User for Dynamic Intent Alignment</h3>
+          <p className="text-slate-700 leading-relaxed">
+            Powered by Gemini 3-flash, the simulated user acts as an interactive supervisor: it provides deliberately ambiguous initial instructions, monitors task progress remotely, and progressively clarifies objectives by answering agent queries based on real-time exploration results — simulating realistic human-agent cooperation.
+          </p>
+        </div>
+      </Section>
+
+      {/* Architecture & Training */}
+      <Section title="MCP Server Architecture" className="bg-slate-50/50">
+        <PlaceholderImage 
+          title="supp_arch.jpg" 
+          caption={
+            <span className="block mt-2">
+              <strong>MCP Server routing architecture.</strong> The agent issues unified tool calls. The router dispatches dialogue requests to the simulated user handler and physical simulation requests to the Isaac Sim backend — or directly to the real robot with zero code modification.
+            </span>
+          }
+        />
+        <ul className="mt-8 space-y-4 text-slate-700">
+          <li className="flex gap-3 items-start">
+            <Check className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
+            <span><strong>Unified Interface:</strong> The agent issues standardized tool calls regardless of whether it is operating in simulation or on a physical robot.</span>
+          </li>
+          <li className="flex gap-3 items-start">
+            <Check className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
+            <span><strong>Intelligent Router:</strong> Decouples pure dialogue requests (e.g., user communication) from physical simulation requests (e.g., manipulation actions).</span>
+          </li>
+          <li className="flex gap-3 items-start">
+            <Check className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
+            <span><strong>Seamless Sim-to-Real:</strong> The physical robot plugs in as an alternative backend to the simulator — requiring zero code modification to the high-level reasoning policy.</span>
+          </li>
+        </ul>
+      </Section>
+
+      <Section title="Agent Training">
+        <p className="text-lg text-slate-700 mb-8">
+          The EmbodiedClaw agent (based on <strong>Qwen3-VL-8B</strong>) is trained through a dual-stage paradigm:
+        </p>
+        
+        <div className="grid md:grid-cols-2 gap-8">
+          <div className="bg-white border border-slate-200 p-6 rounded-2xl shadow-sm relative overflow-hidden group hover:border-indigo-300 transition-colors">
+            <div className="absolute top-0 right-0 w-24 h-24 bg-indigo-50 rounded-bl-full -z-10 transition-transform group-hover:scale-110"></div>
+            <h3 className="text-xl font-bold text-slate-900 mb-3 flex items-center gap-2">
+              <span className="bg-indigo-100 text-indigo-700 text-sm py-1 px-2.5 rounded-md">Stage 1</span>
+              SFT
+            </h3>
+            <p className="text-slate-600 mb-4 text-sm leading-relaxed">
+              Behavior cloning on expert demonstrations aligns the pre-trained VLM with the tool-calling interface. The agent learns the unified input-output paradigm.
+            </p>
+            <p className="text-slate-600 text-sm leading-relaxed">
+              A key design is the <strong>self-summarization</strong> mechanism: the agent maintains a compressed historical state that bounds per-step prompt to a fixed structure, preventing context explosion.
+            </p>
+          </div>
+
+          <div className="bg-white border border-slate-200 p-6 rounded-2xl shadow-sm relative overflow-hidden group hover:border-indigo-300 transition-colors">
+            <div className="absolute top-0 right-0 w-24 h-24 bg-emerald-50 rounded-bl-full -z-10 transition-transform group-hover:scale-110"></div>
+            <h3 className="text-xl font-bold text-slate-900 mb-3 flex items-center gap-2">
+              <span className="bg-emerald-100 text-emerald-700 text-sm py-1 px-2.5 rounded-md">Stage 2</span>
+              RL (GSPO)
+            </h3>
+            <p className="text-slate-600 mb-4 text-sm leading-relaxed">
+              SFT alone suffers from distribution shift. We apply <strong>Group Sequence Policy Optimization</strong> with environment-grounded rewards:
+            </p>
+            <ul className="space-y-2 text-sm text-slate-600 list-disc pl-5">
+              <li><strong>State-differential rewards:</strong> Computed from World Graph changes with physics causality.</li>
+              <li><strong>Social reward:</strong> Explicit rewards for resolving ambiguity via the <code className="text-xs font-mono bg-slate-100 px-1 rounded">ask</code> tool.</li>
+              <li><strong>Timing & error penalties:</strong> Encourage efficiency.</li>
+            </ul>
+          </div>
+        </div>
+      </Section>
+
+      {/* Benchmarks */}
+      <Section title="EmbodiedClaw-Bench" wide className="bg-slate-50/50">
+        <div className="max-w-4xl mx-auto">
+          <p className="text-slate-700 mb-6">
+            We construct <strong>EmbodiedClaw-Bench</strong>, a benchmark comprising <strong>241 task instances</strong> across four families evaluating active exploration and communicative interaction:
+          </p>
+
+          <div className="overflow-x-auto rounded-xl border border-slate-200 shadow-sm bg-white mb-10">
+            <table className="w-full text-left text-sm border-collapse">
+              <thead>
+                <tr className="bg-slate-100 border-b border-slate-200 text-slate-900">
+                  <th className="p-3 font-semibold">Task Family</th>
+                  <th className="p-3 font-semibold text-center w-20">Tasks</th>
+                  <th className="p-3 font-semibold">Description</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-slate-700">
+                <tr>
+                  <td className="p-3 font-medium text-slate-900 whitespace-nowrap"><strong>FDP</strong> (Furniture-Distractor Pick-and-Place)</td>
+                  <td className="p-3 text-center">72</td>
+                  <td className="p-3">Cluttered mobile manipulation with furniture-level disambiguation</td>
+                </tr>
+                <tr>
+                  <td className="p-3 font-medium text-slate-900 whitespace-nowrap"><strong>FODP</strong> (Furniture & Object-Distractor P&P)</td>
+                  <td className="p-3 text-center">56</td>
+                  <td className="p-3">Open-vocabulary, full-category distractors at both furniture and object levels</td>
+                </tr>
+                <tr>
+                  <td className="p-3 font-medium text-slate-900 whitespace-nowrap"><strong>FDO</strong> (Furniture-Distractor Open/Close)</td>
+                  <td className="p-3 text-center">48</td>
+                  <td className="p-3">Articulation-centric manipulation with dynamic state transitions</td>
+                </tr>
+                <tr>
+                  <td className="p-3 font-medium text-slate-900 whitespace-nowrap"><strong>SUL</strong> (Simulator-User-Loop)</td>
+                  <td className="p-3 text-center">65</td>
+                  <td className="p-3">Instruction ambiguity requiring proactive user queries</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 className="text-xl font-bold text-slate-900 mb-4">Main Results</h3>
+          <div className="overflow-x-auto rounded-xl border border-slate-200 shadow-sm bg-white mb-8">
+            <table className="w-full text-center text-sm border-collapse">
+              <thead>
+                <tr className="bg-slate-900 text-white">
+                  <th className="p-3 font-semibold text-left">Model</th>
+                  <th className="p-3 font-semibold">FDP</th>
+                  <th className="p-3 font-semibold">FODP</th>
+                  <th className="p-3 font-semibold">FDO</th>
+                  <th className="p-3 font-semibold">SUL</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-slate-700">
+                <tr className="bg-slate-50/50">
+                  <td className="p-3 text-left font-mono text-xs text-slate-500">gemini-3-pro-preview</td>
+                  <td className="p-3 font-bold text-slate-900">81.9</td>
+                  <td className="p-3">39.3</td>
+                  <td className="p-3">50.0</td>
+                  <td className="p-3">53.8</td>
+                </tr>
+                <tr className="bg-slate-50/50">
+                  <td className="p-3 text-left font-mono text-xs text-slate-500">gpt-5</td>
+                  <td className="p-3">68.1</td>
+                  <td className="p-3">30.4</td>
+                  <td className="p-3">47.9</td>
+                  <td className="p-3">52.3</td>
+                </tr>
+                <tr className="bg-slate-50/50">
+                  <td className="p-3 text-left font-mono text-xs text-slate-500">claude-haiku-4-5</td>
+                  <td className="p-3">45.8</td>
+                  <td className="p-3">16.1</td>
+                  <td className="p-3 font-bold text-slate-900">52.1</td>
+                  <td className="p-3">47.7</td>
+                </tr>
+                <tr>
+                  <td className="p-3 text-left text-slate-600">Qwen3-VL-8B (zero-shot)</td>
+                  <td className="p-3">0.0</td>
+                  <td className="p-3">0.0</td>
+                  <td className="p-3">0.0</td>
+                  <td className="p-3">1.5</td>
+                </tr>
+                <tr>
+                  <td className="p-3 text-left text-slate-600">EmbodiedClaw-8B (SFT, 2 ep)</td>
+                  <td className="p-3 text-indigo-600">65.3</td>
+                  <td className="p-3 text-indigo-600">28.6</td>
+                  <td className="p-3 text-indigo-600">43.8</td>
+                  <td className="p-3 text-indigo-600">50.8</td>
+                </tr>
+                <tr className="bg-indigo-50 border-t-2 border-indigo-200">
+                  <td className="p-3 text-left font-bold text-indigo-900">EmbodiedClaw-8B (SFT+RL)</td>
+                  <td className="p-3 font-bold text-indigo-700">58.3</td>
+                  <td className="p-3 font-bold text-indigo-700">33.9</td>
+                  <td className="p-3 font-bold text-indigo-700">41.7</td>
+                  <td className="p-3 font-bold text-indigo-700">56.9</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+            <h4 className="font-bold text-slate-900 mb-4 flex items-center gap-2">
+              <Eye className="w-5 h-5 text-indigo-500" /> Key Findings
+            </h4>
+            <ul className="space-y-3 text-slate-700 text-sm">
+              <li><strong className="text-slate-900">Tool alignment is essential:</strong> Zero-shot Qwen3-VL-8B fails completely (1.5% on SUL); a single epoch of SFT brings it to competitive performance.</li>
+              <li><strong className="text-slate-900">Behavior cloning overfits:</strong> Extended SFT improves standard manipulation but degrades performance on distractor-rich tasks.</li>
+              <li><strong className="text-slate-900">RL restores generalization:</strong> GSPO recovers exploration capabilities lost during supervised training, raising FODP to 33.9%.</li>
+              <li><strong className="text-slate-900">Social reward drives proactive interaction:</strong> The RL-optimized agent achieves <strong>56.9% on SUL</strong>, outperforming all zero-shot commercial VLMs.</li>
+            </ul>
+          </div>
+        </div>
+      </Section>
+
+      {/* Galleries / Results */}
+      <Section title="High-Fidelity Environments & Results" wide>
+        <div className="grid lg:grid-cols-2 gap-10">
+          
+          {/* Environments Tabs */}
+          <div>
+            <h3 className="text-xl font-bold text-slate-900 mb-4">Simulation Environments</h3>
+            <Tabs 
+              tabs={[
+                { label: "Training Scene", content: <PlaceholderImage title="train_scene_1.png" aspectRatio="aspect-[4/3]" /> },
+                { label: "Test Scene", content: <PlaceholderImage title="test_scene.png" aspectRatio="aspect-[4/3]" /> },
+                { label: "Object Layout", content: <PlaceholderImage title="demo_layout.png" aspectRatio="aspect-[4/3]" /> }
+              ]}
+            />
+            <p className="text-sm text-slate-500 mt-4 leading-relaxed">
+              High-fidelity indoor environments built on GRUtopia with <strong>7 training scenes</strong> (82 furniture pieces, 2,500+ object instances across 639 categories) and a <strong>held-out test scene</strong> for generalization evaluation.
+            </p>
+          </div>
+
+          {/* Qualitative Results Tabs */}
+          <div>
+            <h3 className="text-xl font-bold text-slate-900 mb-4">Qualitative Results</h3>
+            <Tabs 
+              tabs={[
+                { label: "Active Exploration", content: <PlaceholderImage title="case2_find_from_walkaround.png" aspectRatio="aspect-[4/3]" /> },
+                { label: "Long-Horizon Task", content: <PlaceholderImage title="case6_success_explore.png" aspectRatio="aspect-[4/3]" /> }
+              ]}
+            />
+            <p className="text-sm text-slate-500 mt-4 leading-relaxed">
+              <strong>Qualitative case studies.</strong> Left: the agent uses <code className="text-xs bg-slate-100 px-1 rounded">walk_around</code> to scan for objects. Right: a long-horizon task spanning multiple rooms with 12 steps of navigation, exploration, and placement.
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-16 max-w-4xl mx-auto">
+          <h3 className="text-xl font-bold text-slate-900 mb-4">Failure Mode Analysis</h3>
+          <PlaceholderImage 
+            title="failure_analysis_sankey.png" 
+            aspectRatio="aspect-[21/9]"
+          />
+          <p className="text-sm text-slate-600 text-center leading-relaxed">
+            <strong>Failure mode taxonomy</strong> from 100 evaluation episodes. The dominant root causes are similar furniture confusion (25%), key action missing (17%), and lost action memory (9%) — highlighting visual grounding and long-horizon state tracking as primary bottlenecks.
+          </p>
+        </div>
+      </Section>
+
+      {/* Real-World Architecture */}
+      <Section title="Real-World System Architecture" className="bg-slate-900 text-slate-300">
+        <div className="grid md:grid-cols-2 gap-10">
+          <div>
+            <p className="text-lg text-slate-200 mb-6">
+              The EmbodiedClaw agent is deployed on the <strong>Ark LIFT2</strong> dual-arm mobile manipulator. The modular design ensures the <strong>privilege-free paradigm</strong> transfers directly without modification.
+            </p>
+            <ul className="space-y-4">
+              <li className="flex items-start gap-3">
+                <ChevronRight className="w-5 h-5 text-indigo-400 shrink-0" />
+                <span><strong className="text-white">Hardware:</strong> Three-wheel omnidirectional chassis, vertically adjustable dual-arm torso, Intel RealSense cameras, onboard RTX 4070 Ti.</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <ChevronRight className="w-5 h-5 text-indigo-400 shrink-0" />
+                <span><strong className="text-white">High-level policy:</strong> VLM runs on a cloud server, outputs JSON-formatted tool calls over the network.</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <ChevronRight className="w-5 h-5 text-indigo-400 shrink-0" />
+                <span><strong className="text-white">Low-level control:</strong> VLA model on the onboard GPU translates wrist RGB-D into continuous motor trajectories.</span>
+              </li>
+            </ul>
+          </div>
+          <div className="flex flex-col justify-center">
+            <div className="bg-slate-800 rounded-2xl p-6 border border-slate-700 shadow-2xl">
+              <h4 className="text-white font-bold mb-4 flex items-center gap-2">
+                <Copy className="w-5 h-5 text-indigo-400" /> BibTeX Citation
+              </h4>
+              <CodeBlock code={`@inproceedings{embodiedclaw2026,
+  title={EmbodiedClaw: Bridging Agents to Interactive Physical Environments},
+  author={Anonymous},
+  booktitle={ECCV},
+  year={2026}
+}`} />
+            </div>
+          </div>
+        </div>
+      </Section>
+
+      <footer className="py-8 text-center text-slate-500 text-sm">
+        <p>EmbodiedClaw Project Page Template. Built with React & Tailwind CSS.</p>
+      </footer>
+    </div>
+  );
+}

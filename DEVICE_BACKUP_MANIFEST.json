@@ -1,0 +1,20 @@
+{
+  "source_path": "/cpfs/user/yaoyifei/codespace/academic-project-astro-template",
+  "source_head": "913a4dbadf9a4b81ac7e38ef54732aff6f20602c",
+  "source_branch": "main",
+  "snapshot_utc": "2026-11-26T15:47:12Z",
+  "files": 83,
+  "exclusions": [
+    {
+      "path": "resources/realworld_demo.mp4",
+      "size": 171688323,
+      "reason": "over_90MiB"
+    },
+    {
+      "path": "src/assets/realworld_demo.mp4",
+      "size": 171688323,
+      "reason": "over_90MiB"
+    }
+  ],
+  "note": "Working tree snapshot. Local history, ignored files and original staged state are tracked separately in the device backup inventory."
+}
